@@ -19,7 +19,7 @@ function Note({body,content}:{body:string;content:CareerContent}) {const clean=c
 
 const BASE_DOCS=[
  {title:'Base résumé',download:'Download resume',body:'One page covering the Liberty Mutual internship, the projects that ran, and teaching, restaurant and golf-course work.',href:'/career/resume-base.pdf',image:'/career/resume-base.png'},
- {title:'Base cover letter',download:'Download cover letter',body:'The letter every application started from. The bracketed parts changed for each company and role.',href:'/career/cover-letter-base.pdf',image:'/career/cover-letter-base.png'},
+ {title:'Base cover letter',download:'Download cover letter',body:'An introductory letter covering software engineering, systems work, and background.',href:'/career/cover-letter-base.pdf',image:'/career/cover-letter-base.png'},
 ];
 const SITE_LINKS:{label:string;href:string;download?:boolean}[]=[
  {label:'Home',href:'/'},

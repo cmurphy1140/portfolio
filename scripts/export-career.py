@@ -71,7 +71,7 @@ FOLDERS = [
     ('root', 'Career', 'The walkthrough, the proof, and the thinking behind the work.'),
     ('resumes', 'Resumes', 'Start with the base resume.'),
     ('resumes/assets', 'Resume assets', 'A page preview of the base resume.'),
-    ('cover-letters', 'Cover letters', 'The base letter and employer-specific writing. The base keeps its intentional placeholders.'),
+    ('cover-letters', 'Cover letters', 'The base introduction letter and employer-specific writing.'),
     ('cover-letters/assets', 'Supporting writing', 'Application fields, KSA answers, and supporting prose are available in the local workspace.'),
     ('cover-letters/tailored', 'Tailored letters', 'Sixteen note/PDF pairs and six employer letters available as PDFs. Drafts are separate from sends.'),
     ('to-apply', 'To apply', 'Search the shortlist and compare preparation status before choosing your next application.'),
@@ -92,7 +92,7 @@ def public_receipts():
         ('vero','Vero','318 tests, one skipped, recorded','The project record reports a clean GitHub main check on October 14, 2026. Its earlier 277 count was corrected. This export did not rerun the project.','the-receipts.md','/work/vero'),
         ('drive-score','Drive Score','26 tests recorded','The project record records a clean-export check dated October 12, 2026. This export did not rerun the project.','the-receipts.md','/work/drive-score'),
         ('precision','Precision','Remove a number that cannot be defended','The source describes revising application materials and adding a regression check. This export presents the recorded practice, not a newly executed check.','the-receipts.md',''),
-        ('documents','Outgoing documents','One base resume and one base cover letter','The main files are resume-base.pdf and cover-letter-base.pdf, the bases Murph locked on October 16, 2026.','resumes/resumes.md','/career/documents/resumes-resume-base-pdf'),
+        ('documents','Outgoing documents','One base resume and one base cover letter','The main files are resume-base.pdf and cover-letter-base.pdf, the canonical base documents finalized on October 16, 2026.','resumes/resumes.md','/career/documents/resumes-resume-base-pdf'),
         ('selection','Search selection','Independent sweeps; explicit preparation labels','Job_Applications.xlsx supplies the 23-role shortlist. Ready, Review schedule, Review fit and Closed describe preparation as recorded, not live posting status.','to-apply/to-apply.md','/career/to-apply'),
         ('measurement','Measurement','Screens per twenty applications','The project record records tracker-digest v0.1.0, 33 tests, and Python 3.10, 3.12 and 3.14 CI, released October 4, 2026. The newer review qualifies the shipped tool as a CSV follow-up digest; automated conversion scoring is unverified. Not rerun by this export.','the-receipts.md','/work/tracker-digest'),
         ('pre-ai','Dated original work','Compare the original approach with a rebuild','The walkthrough describes CS770 work dated September–December 2022. The original commit histories have not been independently inspected for this website.','the-walkthrough.md',''),
@@ -112,7 +112,7 @@ def describe_document(path, folder_id):
             return ('Base resume', 'One-page resume connecting software, teaching, and practical operations.')
         return ('Resume source and revisions', 'The written resume, its supporting notes, and the record of revisions.')
     if stem == 'cover-letter-base':
-        return ('Base cover letter' + (' notes' if kind == '.md' else ''), 'The letter every application starts from, with intentional role and company placeholders.')
+        return ('Base cover letter' + (' notes' if kind == '.md' else ''), 'General introductory cover letter outlining software engineering and systems background.')
     if stem.startswith('cover-letter-'):
         employer = stem.removeprefix('cover-letter-').replace('-', ' ').title()
         return (employer + (' · letter' if kind == '.pdf' else ' · letter source'), 'Employer-specific letter draft' + (', ready to preview as a PDF.' if kind == '.pdf' else ', retained as editable writing.'))
@@ -159,8 +159,7 @@ def build(source, workbook):
         title, summary = describe_document(path, folder_id)
         document = dict(id=id,title=title,kind=kinds[path.suffix.lower()],folderId=folder_id,summary=summary,sourceLabel='Career/'+rel,localOnly=True)
         if path.stem == 'cover-letter-base':
-            document['template'] = True
-            document['summary'] = 'Reusable template. Intentional role/company placeholders remain; this is not a completed employer letter.'
+            document['summary'] = 'General introductory cover letter outlining software engineering, systems work, and background.'
         documents.append(document)
         folder_map[folder_id]['documentIds'].append(id)
         files[id] = dict(path=str(path.resolve()),mime=mimetypes.guess_type(path)[0] or 'application/octet-stream',filename=path.name)
