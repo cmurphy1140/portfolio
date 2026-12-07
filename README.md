@@ -1,14 +1,10 @@
 # portfolio
 
-Connor Murphy's portfolio site: a job-search spreadsheet of roles with Apply links, plus a Resume page with projects and downloads, live on Vercel.
+Connor Murphy's portfolio site: projects, résumé downloads, experience timeline, and career fieldbook built with Next.js 16, React 19, TypeScript, and Remotion.
 
-**Serves:** career · codename **Capri** (Campanian Archipelago) · live at https://personal-os-weld-beta.vercel.app · vault note [Projects/active/portfolio/portfolio](obsidian://open?vault=Archipelago&file=Projects%2Factive%2Fportfolio%2Fportfolio)
-
-**Status:** stage **parked**, live on Vercel. Checked 2026-10-15: Node tests 51 passed, 0 failed; build ok; 1 image reference resolves; site states match the vault.
+**Live:** https://personal-os-weld-beta.vercel.app
 
 **Run:** `scripts/check.sh` (once: `npm ci`). CI runs the same command on every push.
-
-**Start here:** [`AGENTS.md`](AGENTS.md), the public boundary and working rules for the site.
 
 **Map**
 
@@ -24,8 +20,7 @@ tests/           node --test suites
 ## What this is not
 
 - Not a deployment tool. Nothing here deploys; shipping to Vercel is a separate, authorized step.
-- Not a home for private material. No local paths, house or device data, or private employer and customer material.
-- Not the written record. Plans, audits and progress live in the vault; `STATE.md` points there.
+- Not a home for private material. No local paths, personal phone numbers or personal emails, house or device data, or private employer and customer material.
 
 ## Principles
 
@@ -65,7 +60,7 @@ The UI test expects the production server at `http://127.0.0.1:4174` unless
 
 The project is separate from Vero. It must never contain raw house evidence,
 local paths, network details, device maps, household identifiers, or private
-customer/employer material. See `AGENTS.md` and the design record (vault: `Projects/active/portfolio/record/design.md`) before editing.
+customer/employer material.
 
 ## Career fieldbook
 

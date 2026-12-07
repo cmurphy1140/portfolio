@@ -43,7 +43,7 @@
       "id": "cover-letters",
       "title": "Cover letters",
       "path": "Career/cover-letters",
-      "description": "The base letter and employer-specific writing. The base keeps its intentional placeholders.",
+      "description": "The base introduction letter and employer-specific writing.",
       "documentIds": [
         "cover-letters-cover-letter-base-md",
         "cover-letters-cover-letter-base-pdf",
@@ -220,20 +220,18 @@
       "title": "Base cover letter notes",
       "kind": "note",
       "folderId": "cover-letters",
-      "summary": "Reusable template. Intentional role/company placeholders remain; this is not a completed employer letter.",
+      "summary": "General introductory cover letter notes and framing.",
       "sourceLabel": "Career/cover-letters/cover-letter-base.md",
-      "localOnly": true,
-      "template": true
+      "localOnly": true
     },
     {
       "id": "cover-letters-cover-letter-base-pdf",
       "title": "Base cover letter",
       "kind": "pdf",
       "folderId": "cover-letters",
-      "summary": "Reusable template. Intentional role/company placeholders remain; this is not a completed employer letter.",
+      "summary": "General introductory cover letter outlining software engineering, systems work, and background.",
       "sourceLabel": "Career/cover-letters/cover-letter-base.pdf",
       "localOnly": false,
-      "template": true,
       "href": "/career/cover-letter-base.pdf",
       "previewHref": "/career/cover-letter-base.png"
     },
@@ -810,7 +808,7 @@
       "id": "documents",
       "title": "Outgoing documents",
       "claim": "One base resume and one base cover letter",
-      "detail": "The main files are resume-base.pdf and cover-letter-base.pdf, the bases Murph locked on October 16, 2026.",
+      "detail": "The main files are resume-base.pdf and cover-letter-base.pdf, the canonical base documents finalized on October 16, 2026.",
       "state": "Recorded",
       "sourceLabel": "Career/resumes/resumes.md",
       "href": "/career/documents/resumes-resume-base-pdf"
